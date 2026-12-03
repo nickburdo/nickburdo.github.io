@@ -126,69 +126,67 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
-    slug: 'hood',
-    title: 'The Hood',
+    slug: 'booking-demo',
+    title: 'Booking Demo',
     summary:
-      'A large-scale social and recruitment platform serving maritime professionals with social networking, job management, and candidate matching features.',
+      'A demo website for a fictional coffee shop, built step by step to learn how online table booking and prepayment work end to end.',
     stack: [
-      'Next.js',
-      'React',
+      'Nuxt 4',
+      'Vue 3',
       'TypeScript',
-      'Material UI',
-      'REST API',
-      'TanStack Query',
+      'Express',
+      'Cloudflare Workers',
+      'D1',
+      'Workers AI',
+      'Stripe',
     ],
     screenshots: [
       {
-        src: '/data/projects/hood/dashboard.jpg',
+        src: '/data/projects/booking-demo/booking-form.jpg',
         featured: true,
-        alt: 'Recruitment dashboard for job portals',
+        alt: 'Table booking form with free times',
         caption:
-          'Recruitment dashboard with job statistics, applicant stages, and hiring performance metrics.',
+          'Booking form: pick a day and guests, choose a free time, leave contacts.',
       },
       {
-        src: '/data/projects/hood/job-portal-overview.jpg',
-        alt: 'Company portal overview',
+        src: '/data/projects/booking-demo/admin.jpg',
+        alt: 'Admin reservations list',
         caption:
-          'Portal overview with company information and recruitment team management.',
+          'Admin area with reservations by day, status filters, and confirm or cancel actions.',
       },
       {
-        src: '/data/projects/hood/career-hub-jobs-list.jpg',
-        alt: 'Job management table',
+        src: '/data/projects/booking-demo/ai-chat.jpg',
+        alt: 'Chat panel with scripted and AI tabs',
         caption:
-          'Job management workspace with search, filters, and configurable columns.',
-      },
-      {
-        src: '/data/projects/hood/timeline.jpg',
-        alt: 'Community timeline feed',
-        caption:
-          'Social timeline where members share updates, opportunities, and community posts.',
-      },
-      {
-        src: '/data/projects/hood/social-media-jobs-list.jpg',
-        alt: 'Candidate job feed',
-        caption:
-          'Candidate-facing job feed with search and quick access to open positions.',
+          'Chat panel with scripted and AI tabs; the AI only proposes, the guest confirms.',
       },
     ],
     implemented: [
-      'Developed and maintained multiple front-end modules across the platform.',
-      'Built interfaces for profiles, feeds, job management, and recruitment workflows.',
-      'Integrated REST APIs and optimized data-driven pages.',
-      'Improved usability and performance of existing features.',
-      'Contributed to scalable UI patterns used across different parts of the product.',
+      'Landing page with menu, opening hours and map in English, Russian and Ukrainian.',
+      'Booking API with availability, create, view and cancel; double booking is prevented by the database.',
+      'Booking form with a Turnstile bot check, a private reservation page, and Telegram notifications to the owner.',
+      'Admin area to confirm, cancel or mark no-shows, with a public demo login and masked guest data.',
+      'Scripted chat and an AI chat (Workers AI) that books, finds and cancels reservations through the same services.',
+      'Pre-order with 20% off prepayment on Stripe Checkout in test mode, with automatic refunds on cancellation.',
     ],
     technicalDecisions: [
-      'Relied on reusable React components and Material UI to maintain consistency.',
-      'Used modular architecture to isolate features and reduce complexity.',
-      'Treated performance optimization as an ongoing process rather than a final step.',
-      'Collaborated closely with backend developers and product stakeholders.',
-      'Focused on maintainability and scalability for a continuously evolving product.',
+      "Each reservation's slots are written in one D1 transaction, so concurrent bookings cannot overlap.",
+      'The AI only proposes an action: nothing happens until the guest confirms a summary written by the server.',
+      "Prices come from the menu on the server, and payment status comes from Stripe's signed webhook.",
+      'Rate limits on booking, login and chat endpoints.',
+      'Built in versions v1–v7, each with its own plan and ADRs.',
     ],
     lessonsLearned:
-      'Working on a large product taught me the importance of consistency, communication, and long-term thinking. Large applications benefit more from predictable architecture and reusable patterns than from isolated optimizations.',
+      'Building booking end to end showed that the hard parts are not the form but the rules around it: concurrency, cancellations, refunds, and keeping an AI assistant from acting on its own.',
     links: [
-      { label: 'Welcome aboard!', href: 'https://social.the-hood.com/auth' },
+      {
+        label: 'View on GitHub',
+        href: 'https://github.com/nickburdo/booking-demo',
+      },
+      {
+        label: 'Live Demo',
+        href: 'https://booking-demo-web.nick-burdo.workers.dev/',
+      },
     ],
   },
 ];

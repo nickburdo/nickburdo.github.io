@@ -35,9 +35,9 @@ const cardCopy = [
       'Personal health metrics tracker with quick input, filters and lightweight visual reports.',
   },
   {
-    slug: 'hood',
+    slug: 'booking-demo',
     description:
-      'Recruitment platform experience with research into AI-powered candidate matching.',
+      'Coffee shop table booking end to end: form, admin, scripted and AI chat, Stripe test prepayment.',
   },
 ] as const;
 
