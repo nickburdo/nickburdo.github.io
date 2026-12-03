@@ -62,6 +62,13 @@ primary color, above the description).
 6. DoD: `npx eslint .`, `npx nuxi typecheck`, `npm run generate`; review
    `git diff`; commit; push; open PR.
 
+## Revision (owner, 2026-12-03)
+
+7. Resolve the ESLint/Prettier conflict on void elements: Prettier's
+   `<img />` is the target style, so `eslint.config.mjs` sets
+   `vue/html-self-closing` `html.void` to `always` (other options keep the
+   plugin defaults). No new dependencies.
+
 ## Note
 
 The Booking Demo card shows `booking-form.jpg` until PR #10 (featured
