@@ -143,7 +143,6 @@ export const projects: ProjectItem[] = [
     screenshots: [
       {
         src: '/data/projects/booking-demo/booking-form.jpg',
-        featured: true,
         alt: 'Table booking form with free times',
         caption:
           'Booking form: pick a day and guests, choose a free time, leave contacts.',
@@ -156,6 +155,7 @@ export const projects: ProjectItem[] = [
       },
       {
         src: '/data/projects/booking-demo/ai-chat.jpg',
+        featured: true,
         alt: 'Chat panel with scripted and AI tabs',
         caption:
           'Chat panel with scripted and AI tabs; the AI only proposes, the guest confirms.',
