@@ -3,3 +3,11 @@
 node_modules
 dist
 coverage
+
+# Prettier formats code only: .vue, .ts, .mjs, .css.
+# Everything else (markdown, JSON, YAML, web manifest, ...) is left as written.
+*.*
+!*.vue
+!*.ts
+!*.mjs
+!*.css
