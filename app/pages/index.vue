@@ -105,42 +105,6 @@ h3 {
   gap: 14px;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 20px;
-  border-radius: 999px;
-  font-weight: 800;
-  text-decoration: none;
-  transition:
-    transform 160ms ease,
-    box-shadow 160ms ease,
-    background 160ms ease,
-    color 160ms ease;
-}
-
-.button:hover {
-  transform: translateY(-2px);
-}
-
-.button-primary {
-  color: var(--color-white);
-  background: var(--color-primary);
-  box-shadow: 0 14px 34px var(--color-primary-shadow);
-}
-
-.button-secondary {
-  color: var(--color-heading);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-}
-
-.button-link {
-  color: var(--color-primary);
-}
-
 .hero-avatar-wrap {
   display: grid;
   place-items: center;
