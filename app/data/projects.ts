@@ -191,8 +191,15 @@ export const projects: ProjectItem[] = [
     slug: 'health-monitor',
     title: 'Health Monitor',
     summary:
-      'A personal health tracking application for monitoring blood glucose, blood pressure, weight, and symptoms with simple visual trends and quick daily data entry.',
-    stack: ['Nuxt 4', 'Vue 3', 'TypeScript', 'IndexDB'],
+      'A personal health tracking application for monitoring blood glucose, blood pressure, weight, and symptoms with simple visual trends and quick daily data entry. Data is stored in a shared REST API (Platform API); guests see read-only demo data, signed-in users manage only their own.',
+    stack: [
+      'Nuxt 4',
+      'Vue 3',
+      'TypeScript',
+      'Nuxt UI',
+      'Platform API (Hono, Cloudflare Workers, D1)',
+      'Cloudflare Pages',
+    ],
     screenshots: [
       {
         src: '/data/projects/health-monitor/dashboard.jpg',
@@ -218,15 +225,15 @@ export const projects: ProjectItem[] = [
       'Added separate tracking flows for glucose, blood pressure, weight, and symptoms.',
       'Built dashboards with charts and statistics for different periods.',
       'Implemented quick-entry forms optimized for frequent use.',
-      'Added filtering and historical views for long-term tracking.',
-      'Prepared the application as a Progressive Web App for mobile devices.',
+      'Sign-in with username and password or Google: guests browse read-only demo data, users see and edit only their own records.',
+      'CSV export for every metric, plus light and dark themes.',
     ],
     technicalDecisions: [
       'Used Nuxt 4 and TypeScript to keep the codebase simple and maintainable.',
       'Preferred lightweight SVG charts instead of heavy chart libraries.',
       'Organized features into independent modules to reduce coupling.',
       'Focused on mobile usability and fast repeat interactions.',
-      'Designed data structures to support future extensions without major refactoring.',
+      'Data lives in Platform API — a separate, reusable REST backend (Hono on Cloudflare Workers, D1, Drizzle ORM) shared with other frontends; the app itself is a static site on Cloudflare Pages.',
     ],
     lessonsLearned:
       'This project reinforced the importance of calm UX and consistency in habit-oriented applications. I learned that reducing friction during data entry is often more valuable than adding more features.',
@@ -236,6 +243,10 @@ export const projects: ProjectItem[] = [
         href: 'https://github.com/nickburdo/health-monitor',
       },
       { label: 'Live Demo', href: 'https://health-monitor-new.pages.dev/' },
+      {
+        label: 'Platform API on GitHub',
+        href: 'https://github.com/nickburdo/platform-api',
+      },
     ],
   },
   {
