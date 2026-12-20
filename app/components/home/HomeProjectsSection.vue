@@ -465,6 +465,37 @@ h3 {
   outline-offset: 3px;
 }
 
+/* Narrow desktops: the 16:9 screenshot gets shorter than the text column,
+   so the text is compacted to keep the screenshot at full frame height. */
+@media (min-width: 861px) and (max-width: 1140px) {
+  h3 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+  }
+
+  .frame-body {
+    padding: 18px 24px;
+  }
+
+  .frame-description {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .frame-stack {
+    gap: 0;
+    margin-top: 10px;
+    line-height: 1.45;
+  }
+
+  .frame-cta {
+    min-height: 40px;
+    margin-top: 16px;
+    padding: 0 16px;
+    font-size: 0.9rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gallery-arrow,
   .gallery-dot,
