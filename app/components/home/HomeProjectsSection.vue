@@ -138,7 +138,7 @@ const cardCopy = [
     slug: 'health-monitor',
     description:
       'Personal health metrics tracker with quick input, filters and lightweight visual reports.',
-    stack: ['Nuxt 4 + Vue 3', 'TypeScript', 'IndexedDB'],
+    stack: ['Nuxt 4 + Vue 3', 'TypeScript', 'Hono + Cloudflare D1'],
   },
   {
     slug: 'booking-demo',
