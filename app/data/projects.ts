@@ -24,6 +24,119 @@ export type ProjectItem = {
 
 export const projects: ProjectItem[] = [
   {
+    slug: 'emergency-center',
+    title: 'Emergency Dispatch Center',
+    summary:
+      'A map-based dispatch center for a water utility: emergency requests come from an external ERP or are created by a dispatcher, assigned to repair crews, and status changes flow back to the ERP.',
+    stack: [
+      'React 19',
+      'TypeScript',
+      'ArcGIS Maps SDK',
+      'Calcite',
+      'Fastify',
+      'PostgreSQL + PostGIS',
+      'Docker',
+      'Cloudflare Workers',
+      'Render',
+      'Neon',
+    ],
+    screenshots: [
+      {
+        src: '/data/projects/emergency-center/dispatcher-map.jpg',
+        featured: true,
+        alt: 'Dispatcher map with requests and pipeline network',
+        caption:
+          'Dispatcher map: network points and pipeline lines, request markers by status, and the request list with filters and ERP demo controls.',
+      },
+      {
+        src: '/data/projects/emergency-center/request-assigned.jpg',
+        alt: 'Request assigned to a repair crew',
+        caption:
+          'A pipe burst request on the map, assigned to a crew, with priority, source ERP id and status controls.',
+      },
+      {
+        src: '/data/projects/emergency-center/sync-log.jpg',
+        alt: 'ERP synchronization log',
+        caption:
+          'Admin sync log: direction, channel (pull or webhook), ERP id, result and the raw JSON of every exchange.',
+      },
+    ],
+    implemented: [
+      'Dispatcher map with point and pipeline-line layers, area selection, filters and real-time updates over SSE.',
+      'Request lifecycle: create on the map or on a pipe, assign and unassign crews, crews move requests through "in progress" → "done".',
+      'Roles: dispatcher, crew (sees only its own requests, mobile layout) and admin (network objects editor, users, sync log).',
+      'Two-way integration with a fake, deliberately unstable ERP: field mapping, retries, HMAC-signed webhooks and periodic pull.',
+      'Public demo mode with one-click sign-in and on-demand ERP events.',
+    ],
+    technicalDecisions: [
+      'Transactional Outbox: request changes and integration events commit in one transaction; a worker retries with exponential backoff and an Idempotency-Key.',
+      '"ERP wins" conflict rule with version checks; conflicts are resolved automatically and recorded in the sync log.',
+      'PostGIS geometry for both points and pipeline segments (LineString); requests on a pipe snap to the closest point.',
+      'Node 24 runs TypeScript directly (type stripping) — no build step for the backend; tsc only for type checks.',
+      'Free hosting: Cloudflare Worker serves the frontend and proxies the API, backend on Render, database on Neon.',
+    ],
+    lessonsLearned:
+      "Integrating with a system you don't control is mostly about failure modes: retries, idempotency and version conflicts shaped the design more than the happy path. I also got hands-on with PostGIS and the ArcGIS Maps SDK web components.",
+    links: [
+      {
+        label: 'Live Demo',
+        href: 'https://emergency-center-demo.nick-burdo.workers.dev',
+      },
+    ],
+  },
+  {
+    slug: 'sensors-reader',
+    title: 'Pressure Sensors',
+    summary:
+      'A mobile-first PWA for reading pressure sensors. Data is simulated in the browser for now; the architecture lets a real source (MQTT, WebSocket, BLE, Modbus via a gateway) be plugged in by changing a single module.',
+    stack: [
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'vite-plugin-pwa',
+      'SVG charts',
+      'Vercel',
+    ],
+    screenshots: [
+      {
+        src: '/data/projects/sensors-reader/sensor-list.jpg',
+        featured: true,
+        alt: 'Sensor list with live values and sparklines',
+        caption:
+          'Sensor list: current value, status and a 5-minute sparkline for each sensor, with a status summary and unit switch.',
+      },
+      {
+        src: '/data/projects/sensors-reader/sensor-live.jpg',
+        alt: 'Sensor screen with a live chart',
+        caption:
+          'Sensor screen: live chart with threshold line and zones, min / avg / max and time spent in each status.',
+      },
+      {
+        src: '/data/projects/sensors-reader/history.jpg',
+        alt: 'Sensor history for a period',
+        caption:
+          'History for a period: static chart with thresholds, status breakdown, alarm count and time without connection.',
+      },
+    ],
+    implemented: [
+      'Sensor list with current value, status and a 5-minute sparkline per sensor.',
+      'Sensor screen with a live chart (5 min / 15 min / 1 h), threshold zones, value at the pointer, min / avg / max and time in each status.',
+      'Threshold settings with chart preview, order validation and reset to defaults, saved on the device.',
+      'History for a period (up to 30 days) with spikes, gaps, alarm count and time without connection.',
+      'Installable PWA that works offline, including direct links to a sensor.',
+    ],
+    technicalDecisions: [
+      'The UI talks only to a SensorDataSource interface; swapping the simulator for real hardware is a one-line change.',
+      'Deterministic simulator: a value is a function of (sensor, time), so history for any period is computed on the fly and matches the live stream.',
+      "Statuses and thresholds live in the domain layer, not in the data source — a real sensor doesn't know thresholds.",
+      'History queries return per-bucket min / max / avg / coverage, matching a time-series database query; stale requests are cancelled with AbortSignal.',
+      'Charts are hand-written SVG — no charting library.',
+    ],
+    lessonsLearned:
+      'Designing the data source contract first made the UI independent of where the data comes from. Building charts without a library taught me how much detail goes into gaps, spikes and touch interaction on small screens.',
+    links: [{ label: 'Live Demo', href: 'https://sensors-reader.vercel.app' }],
+  },
+  {
     slug: 'job-tracker',
     title: 'Job Tracker',
     summary:

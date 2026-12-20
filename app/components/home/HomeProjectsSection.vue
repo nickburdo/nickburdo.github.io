@@ -117,6 +117,18 @@ import { getProjectBySlug } from '~/data/projects';
 // three items) are home-specific; detail pages show the full stack.
 const cardCopy = [
   {
+    slug: 'emergency-center',
+    description:
+      'Water utility dispatch on a map: two-way sync with an unreliable ERP, live updates for crews.',
+    stack: ['React 19 + ArcGIS Maps SDK', 'Fastify', 'PostgreSQL + PostGIS'],
+  },
+  {
+    slug: 'sensors-reader',
+    description:
+      'Mobile-first PWA for pressure sensors: live charts, thresholds and history, ready for real hardware.',
+    stack: ['React 19 + TypeScript', 'PWA', 'Vercel'],
+  },
+  {
     slug: 'job-tracker',
     description:
       'Application tracking tool with authentication, demo mode and row-level security.',
