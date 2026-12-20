@@ -320,7 +320,6 @@ h3 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border-left: 1px solid var(--color-border);
   padding: 36px 36px 40px;
 }
 
@@ -473,17 +472,12 @@ h3 {
     grid-template-rows: auto 1fr;
   }
 
-  .frame-shot {
-    border-bottom: 1px solid var(--color-border);
-  }
-
   .frame-shot img {
     border-radius: 0 0 28px 28px;
   }
 
   .frame-body {
     justify-content: flex-start;
-    border-left: 0;
     padding: 24px 28px 28px;
   }
 
