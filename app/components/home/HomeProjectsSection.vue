@@ -38,7 +38,11 @@
                 <div class="frame-body">
                   <h3>{{ project.title }}</h3>
                   <p class="frame-description">{{ project.description }}</p>
-                  <p class="frame-stack">{{ project.stack }}</p>
+                  <ul class="frame-stack" aria-label="Technology stack">
+                    <li v-for="tech in project.stack" :key="tech">
+                      {{ tech }}
+                    </li>
+                  </ul>
                   <NuxtLink
                     :to="project.link"
                     class="button button-primary frame-cta"
@@ -108,28 +112,31 @@ import emblaCarouselVue from 'embla-carousel-vue';
 import Autoplay from 'embla-carousel-autoplay';
 import { getProjectBySlug } from '~/data/projects';
 
-// Stack and screenshot are sourced from data/projects.ts to avoid drifting
-// from the project detail pages; only the short marketing blurb is
-// home-specific.
+// Title and screenshot are sourced from data/projects.ts to avoid drifting
+// from the project detail pages. The short blurb and the short stack (max
+// three items) are home-specific; detail pages show the full stack.
 const cardCopy = [
   {
     slug: 'job-tracker',
     description:
       'Application tracking tool with authentication, demo mode and row-level security.',
+    stack: ['Nuxt 4 + Vue 3', 'TypeScript', 'IndexedDB'],
   },
   {
     slug: 'health-monitor',
     description:
       'Personal health metrics tracker with quick input, filters and lightweight visual reports.',
+    stack: ['Nuxt 4 + Vue 3', 'TypeScript', 'IndexedDB'],
   },
   {
     slug: 'booking-demo',
     description:
       'Coffee shop table booking end to end: form, admin, scripted and AI chat, Stripe test prepayment.',
+    stack: ['Nuxt 4 + Vue 3', 'Cloudflare (Workers, D1, AI)', 'Stripe'],
   },
 ] as const;
 
-const projects = cardCopy.map(({ slug, description }) => {
+const projects = cardCopy.map(({ slug, description, stack }) => {
   const project = getProjectBySlug(slug);
   if (!project) {
     throw new Error(`Unknown project slug in HomeProjectsSection: ${slug}`);
@@ -141,7 +148,7 @@ const projects = cardCopy.map(({ slug, description }) => {
 
   return {
     title: project.title,
-    stack: project.stack.join(' · '),
+    stack,
     description,
     image: screenshot?.src,
     link: `/projects/${project.slug}`,
@@ -305,6 +312,7 @@ h3 {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 0 28px 28px 0;
   user-select: none;
 }
 
@@ -322,7 +330,11 @@ h3 {
 }
 
 .frame-stack {
+  display: grid;
+  gap: 4px;
   margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
   color: var(--color-muted);
   font-size: 0.8rem;
 }
@@ -465,6 +477,10 @@ h3 {
     border-bottom: 1px solid var(--color-border);
   }
 
+  .frame-shot img {
+    border-radius: 0 0 28px 28px;
+  }
+
   .frame-body {
     justify-content: flex-start;
     border-left: 0;
@@ -475,8 +491,18 @@ h3 {
     margin-top: auto;
   }
 
+  /* Mobile: stack back on one line, " · "-separated. */
   .frame-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.35em;
     margin-bottom: 24px;
+  }
+
+  /* Separator sticks to the end of the previous item, so a wrapped line
+     never starts with it. */
+  .frame-stack li:not(:last-child)::after {
+    content: '\00a0·';
   }
 }
 
