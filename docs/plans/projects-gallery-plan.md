@@ -126,3 +126,15 @@ detail page (the whole frame is no longer a link).
   arrows hidden on touch (owner, via questions).
 - 2026-12-20 — Plan approved, incl. the two Embla dependencies; button
   styles moved to `app/styles.css` instead of copied (owner).
+- 2026-12-20 — Revisions after review (owner):
+  - Screenshots must not be cropped sideways: screenshot column is 16:9,
+    image at full width; card background shows below it when the text
+    column is taller. Featured screenshots must be 16:9 — Booking Demo's
+    `ai-chat.jpg` cropped to 1424×801, also removing the browser scrollbar.
+  - Screenshot corners rounded on the text side: right on desktop, bottom
+    on mobile.
+  - Stack: max three items, home gallery only (detail pages keep the full
+    stack): Job Tracker / Health Monitor — "Nuxt 4 + Vue 3", "TypeScript",
+    "IndexedDB"; Booking Demo — "Nuxt 4 + Vue 3",
+    "Cloudflare (Workers, D1, AI)", "Stripe". One per line on desktop,
+    " · "-separated on mobile.
