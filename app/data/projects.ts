@@ -193,3 +193,16 @@ export const projects: ProjectItem[] = [
 
 export const getProjectBySlug = (slug: string) =>
   projects.find((project) => project.slug === slug);
+
+// Previous/next project in list order, wrapping around at both ends (same
+// circular order as the home gallery).
+export const getAdjacentProjects = (slug: string) => {
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index === -1) return null;
+
+  const count = projects.length;
+  return {
+    previous: projects[(index - 1 + count) % count]!,
+    next: projects[(index + 1) % count]!,
+  };
+};

@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import type { ProjectItem, ProjectScreenshot } from '~/data/projects';
+import { getAdjacentProjects } from '~/data/projects';
 
 const props = defineProps<{
   project: ProjectItem;
 }>();
 const project = props.project;
+const adjacent = getAdjacentProjects(project.slug);
 
 const activeScreenshot = ref<ProjectScreenshot | null>(null);
 const featuredScreenshot = computed(
@@ -162,6 +164,39 @@ onBeforeUnmount(() => {
           <p class="project-lessons">{{ project.lessonsLearned }}</p>
         </article>
       </div>
+    </section>
+
+    <section v-if="adjacent" class="project-section">
+      <nav class="project-container project-nav" aria-label="More projects">
+        <NuxtLink
+          :to="`/projects/${adjacent.previous.slug}`"
+          class="button button-primary project-nav-link"
+          :aria-label="`Previous project: ${adjacent.previous.title}`"
+        >
+          <svg
+            class="project-nav-icon project-nav-icon-prev"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 11h11.2L13 7.8 14.4 6.4 20.4 12.4 14.4 18.4 13 17l3.2-3.2H5z"
+            />
+          </svg>
+          {{ adjacent.previous.title }}
+        </NuxtLink>
+        <NuxtLink
+          :to="`/projects/${adjacent.next.slug}`"
+          class="button button-primary project-nav-link"
+          :aria-label="`Next project: ${adjacent.next.title}`"
+        >
+          {{ adjacent.next.title }}
+          <svg class="project-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M5 11h11.2L13 7.8 14.4 6.4 20.4 12.4 14.4 18.4 13 17l3.2-3.2H5z"
+            />
+          </svg>
+        </NuxtLink>
+      </nav>
     </section>
 
     <Teleport to="body">
@@ -481,6 +516,32 @@ h2 {
   opacity: 0;
 }
 
+.project-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.project-nav-link {
+  gap: 8px;
+}
+
+.project-nav-link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.project-nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.project-nav-icon-prev {
+  transform: scaleX(-1);
+}
+
 @media (max-width: 980px) {
   .project-grid {
     grid-template-columns: 1fr;
@@ -527,6 +588,12 @@ h2 {
 
   .project-lightbox-panel img {
     max-height: calc(100vh - 72px);
+  }
+}
+
+@media (max-width: 520px) {
+  .project-nav {
+    flex-direction: column;
   }
 }
 </style>
