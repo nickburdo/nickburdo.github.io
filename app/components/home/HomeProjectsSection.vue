@@ -293,18 +293,18 @@ h3 {
   box-shadow: 0 18px 30px var(--color-shadow);
 }
 
+/* Screenshots are 16:9 and always shown at full width, never cropped
+   sideways; if the text column is taller, the card background shows below
+   the image. */
 .frame-shot {
   overflow: hidden;
-  aspect-ratio: 16 / 10;
-  border-right: 1px solid var(--color-border);
+  aspect-ratio: 16 / 9;
 }
 
 .frame-shot img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
+  height: auto;
   user-select: none;
 }
 
@@ -312,6 +312,7 @@ h3 {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  border-left: 1px solid var(--color-border);
   padding: 36px 36px 40px;
 }
 
@@ -461,12 +462,12 @@ h3 {
   }
 
   .frame-shot {
-    border-right: 0;
     border-bottom: 1px solid var(--color-border);
   }
 
   .frame-body {
     justify-content: flex-start;
+    border-left: 0;
     padding: 24px 28px 28px;
   }
 
