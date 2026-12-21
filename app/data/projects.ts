@@ -137,6 +137,67 @@ export const projects: ProjectItem[] = [
     links: [{ label: 'Live Demo', href: 'https://sensors-reader.vercel.app' }],
   },
   {
+    slug: 'livedesk',
+    title: 'LiveDesk',
+    summary:
+      'A real-time support desk: a live queue of customer calls and chats for a supervisor and operators, with automatic or manual assignment. The same desk engine runs behind a NestJS WebSocket server or entirely in the browser in demo mode.',
+    stack: [
+      'Angular 22',
+      'NgRx 22',
+      'TypeScript',
+      'Angular CDK',
+      'NestJS 12',
+      'WebSocket',
+      'Nx 24',
+      'zod 4',
+      'Vitest 4',
+    ],
+    screenshots: [
+      {
+        src: '/data/projects/livedesk/queue-supervisor.jpg',
+        featured: true,
+        alt: 'Supervisor view of the live ticket queue',
+        caption:
+          'Supervisor view in Manual mode: waiting tickets with priority, waiting time and SLA bars, tickets in progress and operator statuses.',
+      },
+      {
+        src: '/data/projects/livedesk/operator-desk.jpg',
+        alt: 'Operator desk with the current ticket',
+        caption:
+          'Operator desk: the current ticket with a close button and status switch, above the shared live queue.',
+      },
+      {
+        src: '/data/projects/livedesk/auto-assignment.jpg',
+        alt: 'Supervisor view in Auto assignment mode',
+        caption:
+          'Auto mode: the server assigns waiting tickets to free operators as they come in.',
+      },
+    ],
+    implemented: [
+      'Live queue of calls and chats: tickets arrive, wait, get assigned and close in real time; waiting times tick every second and a bar on each card fills up towards the SLA threshold.',
+      'Auto mode, where the server assigns tickets to free operators, and Manual mode, where the supervisor assigns them from a menu.',
+      'Operator desk: the current ticket, closing it, and status switching — online, on break, offline.',
+      'Connection awareness: a Connected / Reconnecting… indicator, actions turned off while offline, reconnection with exponential backoff.',
+      'Demo mode: the whole desk runs in the browser with simulated customers and operators.',
+    ],
+    technicalDecisions: [
+      'One framework-free desk engine shared by the NestJS gateway and the in-browser demo, behind one SocketTransport interface chosen by dependency injection — both modes behave the same.',
+      'The server is the source of truth: a click sends a command, and the screen changes only when the resulting event comes back; a snapshot on every connect fully replaces the client state.',
+      'Typed, validated contract: commands and events are zod discriminated unions with inferred TypeScript types; every incoming message is parsed from unknown, invalid ones are dropped.',
+      'Native WebSocket (@nestjs/platform-ws), no Socket.IO; reconnection with exponential backoff written by hand and covered by tests.',
+      'Zoneless Angular: everything on screen is a signal, components read the NgRx store through selectSignal().',
+      'Nx monorepo with module boundaries enforced by tags; time, randomness and timers are injected, so no test depends on the real clock.',
+    ],
+    lessonsLearned:
+      'Making the server the only source of truth — commands out, events in — kept the UI simple and let the in-browser demo behave exactly like the real server. Injecting time and randomness turned a real-time app into something I could test without flaky timers.',
+    links: [
+      {
+        label: 'View on GitHub',
+        href: 'https://github.com/nickburdo/livedesk',
+      },
+    ],
+  },
+  {
     slug: 'job-tracker',
     title: 'Job Tracker',
     summary:
