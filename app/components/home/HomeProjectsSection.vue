@@ -129,6 +129,12 @@ const cardCopy = [
     stack: ['React 19 + TypeScript', 'PWA', 'Vercel'],
   },
   {
+    slug: 'livedesk',
+    description:
+      'Real-time support queue: live tickets, auto or manual assignment, one engine for the server and the in-browser demo.',
+    stack: ['Angular 22 + NgRx', 'NestJS WebSocket', 'Nx + zod'],
+  },
+  {
     slug: 'job-tracker',
     description:
       'Application tracking tool with authentication, demo mode and row-level security.',
